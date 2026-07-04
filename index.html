@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tawsila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A0E3D;
+    --purple-deep:#1B0E45;
+    --purple:#3D1E8C;
+    --purple-light:#6C3FD1;
+    --orange:#FF7A1A;
+    --orange-light:#FFB23E;
+    --paper:#F6F5FB;
+    --line:rgba(26,14,61,0.12);
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--purple-deep);font-family:'Work Sans',sans-serif;color:var(--ink);}
+  .frame{max-width:480px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;position:relative;box-shadow:0 0 60px rgba(0,0,0,0.35);}
+
+  /* ---- speed-line signature, echoing the Jbal Jloud "J" mark ---- */
+  .speedlines{
+    height:14px;width:100%;
+    background:repeating-linear-gradient(100deg, var(--orange) 0 22px, var(--orange-light) 22px 30px, transparent 30px 46px);
+    background-color:var(--purple);
+    opacity:0.95;
+  }
+
+  header{background:linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 65%, var(--purple-light) 100%);color:#fff;padding:24px 20px 20px;position:relative;overflow:hidden;}
+  header .logo-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);color:#fff;font-family:'Poppins';font-weight:800;font-size:19px;margin-right:8px;}
+  header .brand{font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;letter-spacing:0.2px;display:flex;align-items:center;gap:2px;}
+  header .brand .tag{font-family:'Poppins';font-weight:600;font-size:26px;color:var(--orange-light);}
+  header .brand small{font-family:'Work Sans';font-weight:500;font-size:12px;color:rgba(255,255,255,0.65);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-left:42px;margin-top:-4px;}
+  header .headline{margin:14px 0 2px;font-family:'Poppins';font-weight:800;font-size:20px;line-height:1.25;}
+  header .headline .accent{color:var(--orange-light);}
+  header .ar{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.8);direction:rtl;font-weight:500;}
+
+  nav.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+  nav.tabs button{flex:1;padding:13px 6px;background:none;border:none;font-family:'Work Sans';font-weight:600;font-size:13.5px;color:rgba(26,14,61,0.4);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s;}
+  nav.tabs button.active{color:var(--orange);border-bottom-color:var(--orange);}
+
+  main{flex:1;padding:18px 18px 100px;}
+  .section-title{font-family:'Poppins',sans-serif;font-size:19px;font-weight:700;margin:4px 0 14px;color:var(--ink);}
+  .hint{font-size:12.5px;color:rgba(26,14,61,0.5);margin:-8px 0 16px;}
+
+  .rest-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .rest-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s;}
+  .rest-card:hover{transform:translateY(-2px);}
+  .rest-card .art{height:78px;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg, #EDE7FB 0%, #F6F5FB 100%);}
+  .rest-card .info{padding:10px 12px 12px;}
+  .rest-card .info b{font-family:'Poppins',sans-serif;font-size:14.5px;font-weight:700;display:block;color:var(--ink);}
+  .rest-card .info span{font-size:11.5px;color:rgba(26,14,61,0.5);}
+
+  .menu-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px;}
+  .menu-item .name{font-weight:600;font-size:14.5px;}
+  .menu-item .price{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--purple-light);}
+  .qty{display:flex;align-items:center;gap:10px;}
+  .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;line-height:1;}
+  .qty button.plus{background:var(--orange);color:#fff;border-color:var(--orange);}
+  .qty span{min-width:14px;text-align:center;font-family:'IBM Plex Mono';font-size:13px;}
+
+  .back-link{font-size:13px;color:var(--purple-light);font-weight:600;cursor:pointer;display:inline-block;margin-bottom:10px;}
+
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin:14px 0 5px;}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-family:'Work Sans';font-size:14px;background:#fff;color:var(--ink);}
+  textarea{resize:vertical;min-height:64px;}
+
+  .summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px;font-family:'IBM Plex Mono';font-size:13px;}
+  .summary .row{display:flex;justify-content:space-between;padding:3px 0;}
+  .summary .row.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:600;font-size:14.5px;color:var(--orange);}
+
+  .cta{width:100%;background:var(--orange);color:#fff;border:none;padding:14px;border-radius:10px;font-family:'Work Sans';font-weight:700;font-size:14.5px;cursor:pointer;margin-top:16px;letter-spacing:0.2px;}
+  .cta:disabled{opacity:0.4;cursor:not-allowed;}
+  .cta.secondary{background:none;border:1.5px solid var(--purple);color:var(--purple);}
+
+  .cart-bar{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--purple-deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:13px 18px;font-size:13.5px;cursor:pointer;}
+  .cart-bar b{font-family:'IBM Plex Mono';color:var(--orange-light);}
+
+  .confirm{text-align:center;padding:50px 20px;}
+  .confirm .badge{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 18px;}
+  .confirm h2{font-family:'Poppins',sans-serif;font-size:21px;font-weight:700;margin:0 0 8px;color:var(--ink);}
+  .confirm p{font-size:14px;color:rgba(26,14,61,0.6);line-height:1.5;}
+
+  ::placeholder{color:rgba(26,14,61,0.3);}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+
+  <header>
+    <div class="brand"><span class="logo-mark">J</span>Delivery <span class="tag">Jbal Jloud</span></div>
+    <small>Anything. Anytime. Delivered.</small>
+    <div class="headline">Order food, book a <span class="accent">pickup</span>, or send a <span class="accent">package</span> — we handle the rest.</div>
+    <p class="ar">أي حاجة. في أي وقت. توصلك.</p>
+  </header>
+  <div class="speedlines"></div>
+
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="food">Restaurants</button>
+    <button data-tab="ride">Tawsila</button>
+    <button data-tab="package">Nheb Nab3eth Haja</button>
+  </nav>
+
+  <main id="main"></main>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "21629933851"; // +216 29 933 851
+const OWNER_EMAIL = "your-new-address@gmail.com"; // <-- replace once your Gmail is ready
+
+const ZONES = [
+  {name:"Jbal Jloud", fee:3.5},
+  {name:"Fateh Allah", fee:3.5},
+  {name:"Bellevue", fee:3.5},
+  {name:"Ben Arous", fee:5},
+  {name:"Azur City", fee:5},
+  {name:"Megrine", fee:5},
+  {name:"Other area", fee:5}
+];
+
+// EDIT THIS LIST to add/remove restaurants. No confirmed menu/prices yet for these,
+// so customers describe their order and the delivery guy confirms price by phone.
+const RESTAURANTS = [
+  {id:"taarek", name:"Pizzariet Taarek", zone:"Jbal Jloud", tag:"Pizza", art:"🍕"},
+  {id:"faozi", name:"Faozi Mlawi", zone:"Jbal Jloud", tag:"Mlawi & sandwiches", art:"🥙"},
+  {id:"fath", name:"Pizzeria El Fath (بيتزاريا الفتح)", zone:"Jbal Jloud", tag:"Pizza & Lebanese", art:"⭐", note:"Best reviewed spot in Jbal Jloud"},
+  {id:"texas", name:"Texas", zone:"Bellevue", tag:"Fast food", art:"🍔"},
+  {id:"route66", name:"Route 66", zone:"Ben Arous", tag:"Fast food", art:"🍔"},
+  {id:"kfc", name:"KFC", zone:"Azur City", tag:"Fried chicken", art:"🍗"},
+  {id:"papajohns", name:"Papa John's", zone:"Azur City", tag:"Pizza", art:"🍕"},
+  {id:"baguette", name:"Baguette & Baguette", zone:"Azur City", tag:"Sandwiches & bakery", art:"🥖"},
+  {id:"malibu", name:"Malibu Food", zone:"Megrine", tag:"Fast food", art:"🍟"},
+  {id:"tacoschaneb", name:"Tacos Chaneb Megrine", zone:"Megrine", tag:"Tacos", art:"🌮"},
+  {id:"legends", name:"Legend's", zone:"Megrine", tag:"Fast food", art:"🍔"}
+];
+
+let state = { tab:"food", openRestaurant:null, view:"list" };
+
+function money(n){ return n.toFixed(3) + " TND"; }
+
+function waLink(text){
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+function mailLink(subject, body){
+  return `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function setTab(t){
+  state.tab = t; state.openRestaurant = null; state.view = "list";
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.tab===t));
+  render();
+}
+document.getElementById("tabs").addEventListener("click", e=>{
+  if(e.target.tagName==="BUTTON") setTab(e.target.dataset.tab);
+});
+
+function render(){
+  const main = document.getElementById("main");
+  document.querySelectorAll(".cart-bar").forEach(el=>el.remove());
+
+  if(state.tab === "food") return renderFood(main);
+  if(state.tab === "ride") return renderRide(main);
+  if(state.tab === "package") return renderPackage(main);
+}
+
+function renderFood(main){
+  if(state.view === "confirm"){ return renderConfirm(main); }
+
+  if(!state.openRestaurant){
+    main.innerHTML = `
+      <div class="section-title">Our partners</div>
+      <div class="hint">Pick a spot, tell us what you want — we'll confirm the order and price by phone.</div>
+      <div id="zoneGroups"></div>
+    `;
+    const wrap = document.getElementById("zoneGroups");
+    const zonesInOrder = ["Jbal Jloud","Bellevue","Ben Arous","Azur City","Megrine"];
+    zonesInOrder.forEach(zoneName=>{
+      const list = RESTAURANTS.filter(r=>r.zone===zoneName);
+      if(!list.length) return;
+      const h = document.createElement("div");
+      h.style.fontFamily = "'Poppins',sans-serif";
+      h.style.fontWeight = "700";
+      h.style.fontSize = "14px";
+      h.style.margin = "18px 0 8px";
+      h.style.color = "var(--purple)";
+      h.textContent = zoneName;
+      wrap.appendChild(h);
+      const grid = document.createElement("div");
+      grid.className = "rest-grid";
+      list.forEach(r=>{
+        const el = document.createElement("div");
+        el.className = "rest-card";
+        el.innerHTML = `<div class="art">${r.art}</div><div class="info"><b>${r.name}</b><span>${r.note || r.tag}</span></div>`;
+        el.onclick = ()=>{ state.openRestaurant = r.id; state.view="order"; render(); };
+        grid.appendChild(el);
+      });
+      wrap.appendChild(grid);
+    });
+    return;
+  }
+
+  const rest = RESTAURANTS.find(r=>r.id===state.openRestaurant);
+  return renderOrderForm(main, rest);
+}
+
+function renderOrderForm(main, rest){
+  main.innerHTML = `
+    <div class="back-link" id="back">← All restaurants</div>
+    <div class="section-title">${rest.name}</div>
+    <div class="hint">${rest.tag} · ${rest.zone}</div>
+
+    <label>What would you like to order?</label>
+    <textarea id="order" placeholder="e.g. 1 large pizza margherita, 1 coke..."></textarea>
+
+    <label>Delivery area</label>
+    <select id="zone"></select>
+
+    <label>Your name</label>
+    <input id="name" placeholder="e.g. Amine Ben Salah">
+
+    <label>Phone number</label>
+    <input id="phone" placeholder="e.g. 29 123 456">
+
+    <label>WhatsApp number (if different)</label>
+    <input id="wa" placeholder="Same as above if blank">
+
+    <div class="summary" id="summary"></div>
+
+    <button class="cta" id="sendWa">Send order on WhatsApp</button>
+    <button class="cta secondary" id="sendMail">Or send by Gmail instead</button>
+  `;
+  document.getElementById("back").onclick = ()=>{ state.openRestaurant=null; render(); };
+
+  const zoneSel = document.getElementById("zone");
+  ZONES.forEach((z,i)=>{
+    const o = document.createElement("option");
+    o.value = i; o.textContent = `${z.name} — ${money(z.fee)}`;
+    if(z.name === rest.zone) o.selected = true;
+    zoneSel.appendChild(o);
+  });
+
+  function updateSummary(){
+    const fee = ZONES[zoneSel.value].fee;
+    document.getElementById("summary").innerHTML = `
+      <div class="row"><span>Food cost</span><span>Confirmed by phone</span></div>
+      <div class="row total"><span>Delivery (${ZONES[zoneSel.value].name})</span><span>${money(fee)}</span></div>
+    `;
+  }
+  zoneSel.onchange = updateSummary;
+  updateSummary();
+
+  function buildMessage(){
+    const fee = ZONES[zoneSel.value].fee;
+    const name = document.getElementById("name").value || "(no name given)";
+    const phone = document.getElementById("phone").value || "(no phone given)";
+    const wa = document.getElementById("wa").value || phone;
+    const order = document.getElementById("order").value || "(not described)";
+    return [
+      `🍽️ New Tawsila order — ${rest.name} (${rest.zone})`, "",
+      `Order: ${order}`, "",
+      `Delivery area: ${ZONES[zoneSel.value].name} — ${money(fee)}`, "",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `WhatsApp: ${wa}`
+    ].join("\n");
+  }
+
+  document.getElementById("sendWa").onclick = ()=>{
+    window.open(waLink(buildMessage()), "_blank");
+    state.view = "confirm"; render();
+  };
+  document.getElementById("sendMail").onclick = ()=>{
+    window.open(mailLink(`New order — ${rest.name}`, buildMessage()), "_blank");
+    state.view = "confirm"; render();
+  };
+}
+
+function renderConfirm(main){
+  main.innerHTML = `
+    <div class="confirm">
+      <div class="badge">✓</div>
+      <h2>You're all set</h2>
+      <p>Your request just went out. Someone will be in touch on your phone or WhatsApp within about <b>15 minutes</b> to confirm your order.</p>
+      <button class="cta secondary" id="newOrder" style="margin-top:20px;">Start a new request</button>
+    </div>
+  `;
+  document.getElementById("newOrder").onclick = ()=>{
+    state.cart = {}; state.openRestaurant=null; state.view="list"; render();
+  };
+}
+
+function renderRide(main){
+  if(state.view === "confirm-ride"){
+    main.innerHTML = `
+      <div class="confirm">
+        <div class="badge">✓</div>
+        <h2>You're all set</h2>
+        <p>Your Tawsila request went out. Someone will reach out within about <b>15 minutes</b> to confirm the trip and final price.</p>
+        <button class="cta secondary" id="newReq" style="margin-top:20px;">Start a new request</button>
+      </div>`;
+    document.getElementById("newReq").onclick = ()=>{ state.view="list"; render(); };
+    return;
+  }
+  main.innerHTML = `
+    <div class="section-title">Tawsila</div>
+    <div class="hint">Need someone to come get you? Tell us where. Starting price <b>4.000 TND</b> — you can talk price, discounts, or changes with the delivery guy by phone once you place the request.</div>
+
+    <label>Pickup location</label>
+    <input id="from" placeholder="e.g. Café X, Jbel Jloud">
+    <label>Where to</label>
+    <input id="to" placeholder="e.g. Bellevue, near the market">
+    <label>Your name</label>
+    <input id="name" placeholder="e.g. Amine Ben Salah">
+    <label>Phone number</label>
+    <input id="phone" placeholder="e.g. 29 123 456">
+    <label>WhatsApp number (if different)</label>
+    <input id="wa" placeholder="Same as above if blank">
+
+    <div class="summary">
+      <div class="row total"><span>Starting price</span><span>4.000 TND</span></div>
+    </div>
+
+    <button class="cta" id="sendWa">Send request on WhatsApp</button>
+    <button class="cta secondary" id="sendMail">Or send by Gmail instead</button>
+  `;
+
+  function buildMessage(){
+    return [
+      "🚗 New Tawsila request", "",
+      `From: ${document.getElementById("from").value || "(not given)"}`,
+      `To: ${document.getElementById("to").value || "(not given)"}`,
+      `Starting price: 4.000 TND (final price confirmed by phone)`, "",
+      `Name: ${document.getElementById("name").value || "(no name given)"}`,
+      `Phone: ${document.getElementById("phone").value || "(no phone given)"}`,
+      `WhatsApp: ${document.getElementById("wa").value || document.getElementById("phone").value || "(not given)"}`
+    ].join("\n");
+  }
+  document.getElementById("sendWa").onclick = ()=>{ window.open(waLink(buildMessage()),"_blank"); state.view="confirm-ride"; render(); };
+  document.getElementById("sendMail").onclick = ()=>{ window.open(mailLink("New Tawsila request", buildMessage()),"_blank"); state.view="confirm-ride"; render(); };
+}
+
+const ERRAND_TIERS = [
+  {name:"Local errand (e.g. Aziza)", fee:0, label:"Free"},
+  {name:"Géant or a bit farther", fee:5, label:"5.000 TND"},
+  {name:"Somewhere else", fee:null, label:"Confirmed by delivery guy"}
+];
+
+function renderPackage(main){
+  if(state.view === "confirm-pkg"){
+    main.innerHTML = `
+      <div class="confirm">
+        <div class="badge">✓</div>
+        <h2>You're all set</h2>
+        <p>Your request went out. Someone will reach out within about <b>15 minutes</b> to confirm pickup and price.</p>
+        <button class="cta secondary" id="newReq" style="margin-top:20px;">Start a new request</button>
+      </div>`;
+    document.getElementById("newReq").onclick = ()=>{ state.view="list"; render(); };
+    return;
+  }
+  main.innerHTML = `
+    <div class="section-title">Nheb Nab3eth Haja</div>
+    <div class="hint">Want us to grab or send something? Tell us what and where.</div>
+
+    <label>Pickup address</label>
+    <input id="from" placeholder="e.g. Aziza Jbal Jloud">
+    <label>Drop-off address</label>
+    <input id="to" placeholder="e.g. Bellevue, apartment 4">
+    <label>What's the item?</label>
+    <textarea id="desc" placeholder="e.g. Small box, documents, groceries..."></textarea>
+    <label>Where from (for pricing)</label>
+    <select id="tier"></select>
+    <label>Your name</label>
+    <input id="name" placeholder="e.g. Amine Ben Salah">
+    <label>Phone number</label>
+    <input id="phone" placeholder="e.g. 29 123 456">
+    <label>WhatsApp number (if different)</label>
+    <input id="wa" placeholder="Same as above if blank">
+
+    <div class="summary" id="summary"></div>
+
+    <button class="cta" id="sendWa">Send request on WhatsApp</button>
+    <button class="cta secondary" id="sendMail">Or send by Gmail instead</button>
+  `;
+  const tierSel = document.getElementById("tier");
+  ERRAND_TIERS.forEach((t,i)=>{
+    const o = document.createElement("option");
+    o.value=i; o.textContent = `${t.name} — ${t.label}`;
+    tierSel.appendChild(o);
+  });
+
+  function updateSummary(){
+    const t = ERRAND_TIERS[tierSel.value];
+    document.getElementById("summary").innerHTML = `
+      <div class="row total"><span>${t.name}</span><span>${t.label}</span></div>
+    `;
+  }
+  tierSel.onchange = updateSummary;
+  updateSummary();
+
+  function buildMessage(){
+    const t = ERRAND_TIERS[tierSel.value];
+    return [
+      "📦 New Nheb Nab3eth Haja request", "",
+      `Pickup: ${document.getElementById("from").value || "(not given)"}`,
+      `Drop-off: ${document.getElementById("to").value || "(not given)"}`,
+      `Item: ${document.getElementById("desc").value || "(not described)"}`,
+      `Pricing: ${t.name} — ${t.label}`, "",
+      `Name: ${document.getElementById("name").value || "(no name given)"}`,
+      `Phone: ${document.getElementById("phone").value || "(no phone given)"}`,
+      `WhatsApp: ${document.getElementById("wa").value || document.getElementById("phone").value || "(not given)"}`
+    ].join("\n");
+  }
+  document.getElementById("sendWa").onclick = ()=>{ window.open(waLink(buildMessage()),"_blank"); state.view="confirm-pkg"; render(); };
+  document.getElementById("sendMail").onclick = ()=>{ window.open(mailLink("New Nheb Nab3eth Haja request", buildMessage()),"_blank"); state.view="confirm-pkg"; render(); };
+}
+
+render();
+</script>
+</body>
+</html>
